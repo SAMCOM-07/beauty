@@ -27,7 +27,7 @@ export function PageHeader({
       className={cn(
         "relative flex overflow-hidden border-b border-border/70",
         hasImage
-          ? "h-[240px] items-center bg-[#3a281d] text-cream sm:h-[280px] lg:h-[310px]"
+          ? "h-[240px] items-center bg-[#3a281d] text-cream sm:h-[280px] lg:h-[350px]"
           : "bg-sand/50 py-12 text-espresso sm:py-16",
         className
       )}

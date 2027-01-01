@@ -3,7 +3,6 @@ import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { brand } from "@/data/brand";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CartSheet } from "@/components/cart/CartSheet";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
-          <CartSheet />
         </MotionProvider>
       </body>
     </html>

@@ -42,6 +42,17 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface BookingRecord {
+  id: string;
+  service: Service;
+  date: string;
+  timeSlot: string;
+  customerName: string;
+  phone: string;
+  notes?: string;
+  createdAt: string;
+}
+
 export interface BlogPost {
   id: string;
   slug: string;

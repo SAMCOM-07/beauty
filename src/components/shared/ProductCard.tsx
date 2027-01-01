@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingBag, Star } from "lucide-react";
+import { Check, ShoppingBag, Star } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import { useCartStore } from "@/store/useCartStore";
 import type { Product } from "@/types";
@@ -13,6 +14,13 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const addItem = useCartStore((state) => state.addItem);
+  const [added, setAdded] = useState(false);
+
+  function handleAddToCart() {
+    addItem(product, 1);
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1400);
+  }
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-terracotta/50 hover:shadow-md sm:rounded-2xl">
@@ -59,11 +67,20 @@ export function ProductCard({ product }: ProductCardProps) {
 
           <button
             type="button"
-            onClick={() => addItem(product, 1)}
+            onClick={handleAddToCart}
             className="inline-flex w-full items-center justify-center gap-1 rounded-full border border-terracotta/40 bg-terracotta-light/60 px-2.5 py-1.5 text-[11px] font-medium text-espresso transition-colors duration-200 hover:bg-terracotta hover:text-white active:scale-95 sm:w-auto sm:gap-1.5 sm:px-3.5 sm:text-xs"
           >
-            <ShoppingBag className="size-3 sm:size-3.5" />
-            Add to Cart
+            {added ? (
+              <>
+                <Check className="size-3 sm:size-3.5" />
+                Added
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="size-3 sm:size-3.5" />
+                Add to Cart
+              </>
+            )}
           </button>
         </div>
       </div>

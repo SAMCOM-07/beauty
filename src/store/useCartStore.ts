@@ -6,9 +6,6 @@ import type { CartItem, Product } from "@/types";
 
 interface CartState {
   items: CartItem[];
-  isOpen: boolean;
-  setOpen: (open: boolean) => void;
-  toggleCart: () => void;
   addItem: (product: Product, quantity?: number) => void;
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -21,10 +18,6 @@ export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
       items: [],
-      isOpen: false,
-
-      setOpen: (open) => set({ isOpen: open }),
-      toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
 
       addItem: (product, quantity = 1) =>
         set((state) => {
@@ -38,12 +31,10 @@ export const useCartStore = create<CartState>()(
                   ? { ...item, quantity: item.quantity + quantity }
                   : item
               ),
-              isOpen: true,
             };
           }
           return {
             items: [...state.items, { product, quantity }],
-            isOpen: true,
           };
         }),
 

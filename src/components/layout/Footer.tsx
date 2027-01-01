@@ -7,6 +7,7 @@ const quickLinks = [
   { href: "/shop/perfumes", label: "Perfumes" },
   { href: "/shop/hair", label: "Hair & Wigs" },
   { href: "/services", label: "Services" },
+  { href: "/book", label: "My Bookings" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

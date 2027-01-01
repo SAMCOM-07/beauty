@@ -3,10 +3,11 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flower2, Menu, ShoppingBag } from "lucide-react";
+import { CalendarCheck, Flower2, Menu, ShoppingBag } from "lucide-react";
 import { brand } from "@/data/brand";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/store/useCartStore";
+import { useBookingStore } from "@/store/useBookingStore";
 import {
   Sheet,
   SheetContent,
@@ -32,7 +33,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const items = useCartStore((state) => state.items);
-  const toggleCart = useCartStore((state) => state.toggleCart);
+  const bookings = useBookingStore((state) => state.bookings);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,6 +56,12 @@ export function Navbar() {
   const totalItems = useSyncExternalStore(
     emptySubscribe,
     () => items.reduce((sum, item) => sum + item.quantity, 0),
+    () => 0
+  );
+
+  const totalBookings = useSyncExternalStore(
+    emptySubscribe,
+    () => bookings.length,
     () => 0
   );
 
@@ -82,7 +89,7 @@ export function Navbar() {
         {/* Desktop Left Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-6 lg:flex"
         >
           {navLinks.map((link) => {
             const isActive =
@@ -117,7 +124,7 @@ export function Navbar() {
           onClick={() => setMobileOpen(true)}
           aria-label="Open navigation menu"
           className={cn(
-            "inline-flex size-10 items-center justify-center rounded-full transition-colors md:hidden",
+            "inline-flex size-10 items-center justify-center rounded-full transition-colors lg:hidden",
             floatingDark
               ? "text-cream hover:bg-cream/15"
               : "text-espresso hover:bg-sand"
@@ -148,10 +155,28 @@ export function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <button
-            type="button"
-            onClick={toggleCart}
-            aria-label={`Open shopping cart with ${totalItems} items`}
+          <Link
+            href="/book"
+            aria-label={`View my bookings (${totalBookings})`}
+            title="My Bookings"
+            className={cn(
+              "relative inline-flex size-10 items-center justify-center rounded-full border transition-colors duration-200",
+              floatingDark
+                ? "border-cream/30 bg-cream/10 text-cream hover:bg-cream/20"
+                : "border-border bg-card text-espresso hover:border-terracotta hover:text-terracotta"
+            )}
+          >
+            <CalendarCheck className="size-4" />
+            {totalBookings > 0 && (
+              <span className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-espresso text-[11px] font-semibold text-cream">
+                {totalBookings > 99 ? "99+" : totalBookings}
+              </span>
+            )}
+          </Link>
+
+          <Link
+            href="/cart"
+            aria-label={`View shopping cart with ${totalItems} items`}
             className={cn(
               "relative inline-flex size-10 items-center justify-center rounded-full border transition-colors duration-200",
               floatingDark
@@ -165,7 +190,7 @@ export function Navbar() {
                 {totalItems > 99 ? "99+" : totalItems}
               </span>
             )}
-          </button>
+          </Link>
 
           <Link
             href="/services"
@@ -213,9 +238,16 @@ export function Navbar() {
               );
             })}
             <Link
-              href="/cart"
+              href="/book"
               onClick={() => setMobileOpen(false)}
               className="mt-2 rounded-xl px-4 py-3 text-base font-medium text-espresso transition-colors hover:bg-sand"
+            >
+              My Bookings ({totalBookings})
+            </Link>
+            <Link
+              href="/cart"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-4 py-3 text-base font-medium text-espresso transition-colors hover:bg-sand"
             >
               Cart ({totalItems})
             </Link>
