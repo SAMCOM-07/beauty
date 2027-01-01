@@ -47,7 +47,7 @@ export function AddToCartControls({ product }: AddToCartControlsProps) {
       <button
         type="button"
         onClick={handleAdd}
-        className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-terracotta px-7 text-sm font-medium text-white transition-all duration-200 hover:bg-terracotta-dark active:scale-[0.98]"
+        className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-terracotta px-7 text-sm font-medium text-white transition-all duration-200 hover:bg-terracotta-dark active:scale-[0.98]"
       >
         {added ? (
           <>

@@ -59,7 +59,7 @@ export function NewsletterCtaSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="h-11 flex-1 rounded-full border border-input bg-cream px-5 text-sm text-espresso outline-none transition-colors placeholder:text-muted-foreground focus:border-terracotta"
+                  className="min-h-11 flex-1 rounded-full border border-input bg-cream px-5 text-sm text-espresso outline-none transition-colors placeholder:text-muted-foreground focus:border-terracotta"
                 />
                 <button
                   type="submit"
