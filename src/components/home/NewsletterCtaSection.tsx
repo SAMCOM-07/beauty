@@ -25,7 +25,7 @@ export function NewsletterCtaSection() {
               src="/images/hero-image-2.avif"
               alt="Skincare tips and daily beauty care"
               fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
+              sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 46vw, 540px"
               className="object-cover"
             />
           </div>

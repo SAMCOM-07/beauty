@@ -38,7 +38,6 @@ export function PageHeader({
             src={backgroundImage}
             alt={imageAlt ?? title}
             fill
-            priority
             sizes="100vw"
             className="object-cover object-[50%_25%]"
           />

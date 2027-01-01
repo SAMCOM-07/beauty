@@ -105,7 +105,7 @@ export function CartContent() {
                       src={product.image}
                       alt={product.name}
                       fill
-                      sizes="96px"
+                      sizes="(max-width: 640px) 88px, 96px"
                       className="object-cover"
                     />
                   </Link>

@@ -37,7 +37,7 @@ export default function BlogPage() {
                       src={post.image}
                       alt={post.title}
                       fill
-                      sizes="(max-width: 640px) 100vw, 50vw"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 600px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>

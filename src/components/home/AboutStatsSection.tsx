@@ -16,7 +16,7 @@ export function AboutStatsSection() {
                 src="/images/spa-1.avif"
                 alt="Relaxing facial spa treatment"
                 fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 25vw, 300px"
                 className="object-cover"
               />
             </div>
@@ -25,7 +25,7 @@ export function AboutStatsSection() {
                 src="/images/skin-care-3.avif"
                 alt="Gold under-eye skincare ritual"
                 fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 25vw, 300px"
                 className="object-cover"
               />
             </div>
@@ -37,7 +37,7 @@ export function AboutStatsSection() {
                 src="/images/beauy-1.avif"
                 alt="Glowing complexion after skincare care"
                 fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 25vw, 300px"
                 className="object-cover"
               />
             </div>
@@ -46,7 +46,7 @@ export function AboutStatsSection() {
                 src="/images/skin-care-4.avif"
                 alt="Self-care mirror routine"
                 fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 25vw, 300px"
                 className="object-cover"
               />
             </div>

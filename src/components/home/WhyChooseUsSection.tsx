@@ -46,7 +46,7 @@ export function WhyChooseUsSection() {
                 src="/images/skin-care-2.avif"
                 alt="Personalized skincare consultation"
                 fill
-                sizes="320px"
+                sizes="(max-width: 640px) 280px, 320px"
                 className="object-cover"
               />
             </div>

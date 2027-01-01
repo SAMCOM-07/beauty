@@ -111,8 +111,7 @@ export default async function ProductDetailPage({
                 src={product.image}
                 alt={product.name}
                 fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 50vw, 600px"
                 className="object-cover"
               />
             </Reveal>

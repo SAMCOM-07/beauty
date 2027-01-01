@@ -116,7 +116,7 @@ export function HeroSection() {
                 src="/images/oil-4.avif"
                 alt="Featured beauty serum offer"
                 fill
-                sizes="(max-width: 640px) 96px, 120px"
+                sizes="(max-width: 640px) 96px, (max-width: 1024px) 112px, 120px"
                 className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
               />
             </div>

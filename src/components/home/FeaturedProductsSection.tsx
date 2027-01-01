@@ -54,7 +54,7 @@ export function FeaturedProductsSection() {
               src="/images/skin-care-4.avif"
               alt="Curated beauty collection"
               fill
-              sizes="(max-width: 1024px) 100vw, 33vw"
+              sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 35vw, 420px"
               className="object-cover opacity-80"
             />
             <div
